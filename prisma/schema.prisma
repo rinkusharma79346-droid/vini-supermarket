@@ -11,9 +11,8 @@ model Category {
   id          String    @id @default(cuid())
   name        String
   slug        String    @unique
-  icon        String
-  color       String    @default("#22c55e")
-  image       String?
+  emoji       String
+  color       String    @default("#00C853")
   description String?
   sortOrder   Int       @default(0)
   products    Product[]
@@ -22,40 +21,38 @@ model Category {
 }
 
 model Product {
-  id          String   @id @default(cuid())
-  name        String
-  slug        String   @unique
-  description String?
-  price       Float
+  id           String    @id @default(cuid())
+  name         String
+  slug         String    @unique
+  description  String?
+  price        Float
   originalPrice Float?
-  image       String
-  unit        String   @default("pc")
-  category    Category @relation(fields: [categoryId], references: [id])
-  categoryId  String
-  inStock     Boolean  @default(true)
-  isFeatured  Boolean  @default(false)
-  isOnSale    Boolean  @default(false)
-  rating      Float    @default(0)
-  reviewCount Int      @default(0)
-  tags        String?
-  orderItems  OrderItem[]
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  emoji        String
+  unit         String    @default("pc")
+  category     Category  @relation(fields: [categoryId], references: [id])
+  categoryId   String
+  inStock      Boolean   @default(true)
+  isFeatured   Boolean   @default(false)
+  isOnSale     Boolean   @default(false)
+  rating       Float     @default(0)
+  reviewCount  Int       @default(0)
+  tags         String?
+  orderItems   OrderItem[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 }
 
 model Order {
-  id          String     @id @default(cuid())
+  id           String      @id @default(cuid())
   customerName String
-  email       String
-  phone       String
-  address     String
-  city        String
-  pincode     String
-  total       Float
-  status      String     @default("pending")
-  items       OrderItem[]
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  phone        String
+  address      String
+  total        Float
+  deliveryFee  Float       @default(0)
+  status       String      @default("pending")
+  items        OrderItem[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
 }
 
 model OrderItem {
@@ -66,16 +63,4 @@ model OrderItem {
   productId String
   quantity  Int
   price     Float
-}
-
-model Offer {
-  id          String   @id @default(cuid())
-  title       String
-  description String?
-  discount    Int
-  image       String?
-  bgColor     String   @default("#22c55e")
-  active      Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
 }
