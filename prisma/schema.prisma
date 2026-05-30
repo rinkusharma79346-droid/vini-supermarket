@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  icon        String
+  color       String    @default("#22c55e")
+  image       String?
+  description String?
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  price       Float
+  originalPrice Float?
+  image       String
+  unit        String   @default("pc")
+  category    Category @relation(fields: [categoryId], references: [id])
+  categoryId  String
+  inStock     Boolean  @default(true)
+  isFeatured  Boolean  @default(false)
+  isOnSale    Boolean  @default(false)
+  rating      Float    @default(0)
+  reviewCount Int      @default(0)
+  tags        String?
+  orderItems  OrderItem[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Order {
+  id          String     @id @default(cuid())
+  customerName String
+  email       String
+  phone       String
+  address     String
+  city        String
+  pincode     String
+  total       Float
+  status      String     @default("pending")
+  items       OrderItem[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  order     Order   @relation(fields: [orderId], references: [id])
+  orderId   String
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+  quantity  Int
+  price     Float
+}
+
+model Offer {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  discount    Int
+  image       String?
+  bgColor     String   @default("#22c55e")
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
