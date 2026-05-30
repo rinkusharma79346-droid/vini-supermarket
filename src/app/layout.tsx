@@ -11,10 +11,10 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Vini Supermarket — A.P. Colony, Gaya",
-  description: "Premium grocery & departmental store in A.P. Colony, Gaya. Fresh produce, dairy, snacks, organic essentials — delivered fast to your doorstep.",
-  keywords: ["Vini Supermarket", "Gaya", "grocery", "A.P. Colony", "online grocery", "fresh produce"],
+  description: "Premium grocery & departmental store in A.P. Colony, Gaya. Fresh produce, dairy, snacks, organic essentials — delivered fast.",
+  keywords: ["Vini Supermarket", "Gaya", "grocery", "A.P. Colony", "online grocery"],
   authors: [{ name: "Vini Supermarket" }],
-  icons: { icon: "https://em-content.zobj.net/source/apple/391/green-apple_1f34f.png" },
+  icons: { icon: "https://em-content.zobj.net/source/apple/391/shopping-cart_1f6d2.png" },
   manifest: "/manifest.json",
 };
 
@@ -23,7 +23,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#00C853",
+  themeColor: "#DC2626",
 };
 
 export default function RootLayout({
